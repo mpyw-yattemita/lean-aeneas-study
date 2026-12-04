@@ -30,4 +30,6 @@ charon=$(find_bin charon)
 
 (cd "$root/rust" && "$charon" cargo --preset=aeneas)
 llbc=$(find "$root/rust" -maxdepth 2 -name '*.llbc' | head -1)
-"$aeneas" -backend lean -dest "$root/lean" "$llbc"
+# -loops-to-rec: the Aeneas docs recommend it for proofs. The default
+# `loop` combinator has less proof support for now.
+"$aeneas" -backend lean -loops-to-rec -dest "$root/lean" "$llbc"
