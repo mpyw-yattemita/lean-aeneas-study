@@ -39,7 +39,8 @@ theorem paging.page_range.spec (total page per_page : Usize)
   step as ⟨ start, h_start ⟩
   step as ⟨ i1, h_i1 ⟩
   step as ⟨ end_, h_end ⟩
-  simp [WP.spec_ok, pageRange] <;> agrind
+  simp [pageRange]
+  agrind
 
 /-- A page lies inside `[0, total)` and holds at most `perPage` items. -/
 theorem pageRange_bounds (total page perPage : Nat) :

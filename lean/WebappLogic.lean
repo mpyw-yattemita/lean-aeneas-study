@@ -62,13 +62,13 @@ structure cart.Item where
   price : Std.U32
   qty : Std.U32
 
-/-- [webapp_logic::cart::cart_total]: loop body 0:
+/-- [webapp_logic::cart::cart_total]: loop 0:
     Source: 'src/cart.rs', lines 12:4-16:5
     Visibility: public -/
-@[rust_loop_body]
-def cart.cart_total_loop.body
+@[rust_loop]
+def cart.cart_total_loop
   (items : alloc.vec.Vec cart.Item) (total : Std.U64) (i : Std.Usize) :
-  Result (ControlFlow (Std.U64 × Std.Usize) Std.U64)
+  Result Std.U64
   := do
   let i1 := alloc.vec.Vec.len items
   if i < i1
@@ -81,20 +81,9 @@ def cart.cart_total_loop.body
     let i4 ← i2 * i3
     let total1 ← total + i4
     let i5 ← i + 1#usize
-    ok (cont (total1, i5))
-  else ok (done total)
-
-/-- [webapp_logic::cart::cart_total]: loop 0:
-    Source: 'src/cart.rs', lines 12:4-16:5
-    Visibility: public -/
-@[rust_loop]
-def cart.cart_total_loop
-  (items : alloc.vec.Vec cart.Item) (total : Std.U64) (i : Std.Usize) :
-  Result Std.U64
-  := do
-  loop
-    (fun (total1, i1) => cart.cart_total_loop.body items total1 i1)
-    (total, i)
+    cart.cart_total_loop items total1 i5
+  else ok total
+partial_fixpoint
 
 /-- [webapp_logic::cart::cart_total]:
     Source: 'src/cart.rs', lines 9:0-18:1
