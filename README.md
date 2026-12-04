@@ -62,7 +62,7 @@ cd lean && lake build  # 証明が今のコードでも通るか確かめる
 |---|---|
 | Rust -> Lean is up to date | 生成し直した Lean が、コミット済みの `lean/WebappLogic.lean` と一致する |
 | Proofs check | `lake build --wfail` が通る（警告もエラーとして扱う） |
-| 同上（`axiom-audit`） | `webapp_logic` の定理が `sorry`・`native_decide`・自作の公理に頼っていない |
+| 同上（`axiom-audit`） | `lean/Study/` の定理が `sorry`・`native_decide`・自作の公理に頼っていない |
 
 ## 何が保証されて、何が保証されないか
 

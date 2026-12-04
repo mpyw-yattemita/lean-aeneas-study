@@ -36,7 +36,7 @@ jobs:
           lake-package-directory: lean
           use-mathlib-cache: true
           build-args: --wfail
-          # Fail if any proof under `webapp_logic` relies on `sorry`,
-          # `native_decide` or a custom axiom.
+          # Fail if any theorem in the `Study` modules relies on `sorry`,
+          # `native_decide` or a custom axiom. The root is a module prefix.
           axiom-audit: true
-          axiom-audit-root: webapp_logic
+          axiom-audit-root: Study
