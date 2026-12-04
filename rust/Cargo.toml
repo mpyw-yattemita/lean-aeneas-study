@@ -1,0 +1,12 @@
+[package]
+name = "webapp_logic"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+
+# Aeneas treats integer overflow as a failure, even in release builds.
+# Turn on overflow checks so the Rust binary behaves the same way.
+[profile.release]
+overflow-checks = true

@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  extract:
+    name: Rust -> Lean is up to date
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/extract.sh
+      - name: Show generated files
+        run: find lean -maxdepth 2 -name '*.lean' -not -path '*/.lake/*' | sort
+      - uses: actions/upload-artifact@v4
+        with:
+          name: generated-lean
+          path: |
+            lean/*.lean
+            lean/**/*.lean
+            !lean/.lake/**
+      - name: Fail if the committed translation is stale
+        run: |
+          git add -N lean
+          git diff --exit-code -- lean

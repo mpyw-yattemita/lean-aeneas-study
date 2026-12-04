@@ -1,0 +1,4 @@
+/.aeneas/
+/rust/target/
+/rust/*.llbc
+/lean/.lake/
