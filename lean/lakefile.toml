@@ -14,4 +14,3 @@ name = "WebappLogic"
 # Hand-written specs and proofs.
 [[lean_lib]]
 name = "Study"
-globs = ["Study.+"]
