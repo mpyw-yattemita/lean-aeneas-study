@@ -3,3 +3,4 @@
 /rust/*.llbc
 /lean/.lake/
 .gen/
+/.idea/
