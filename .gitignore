@@ -2,3 +2,4 @@
 /rust/target/
 /rust/*.llbc
 /lean/.lake/
+.gen/
